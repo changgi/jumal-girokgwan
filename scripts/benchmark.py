@@ -34,7 +34,8 @@ def run():
     meta = er.meta(ctx)
     scs = er.scenarios(ctx)
     total_channels = len(chs)
-    assert total_channels == 43, total_channels
+    if total_channels != 43:
+        raise AssertionError(total_channels)
 
     per = []
     for sc in scs:
