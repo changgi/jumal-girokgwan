@@ -1,0 +1,548 @@
+{
+ "meta": {
+  "generatedAt": "2026-12-29",
+  "scenarios": 24,
+  "channels": 43,
+  "oldDocs": 748,
+  "ledgerTotal": 1975,
+  "repeats": 7,
+  "note": "내부 시나리오 실측 · 실사용자 수 아님"
+ },
+ "systems": {
+  "baseline": {
+   "tp": 17,
+   "fp": 15,
+   "fn": 97,
+   "precision": 0.531,
+   "recall": 0.149,
+   "f1": 0.233,
+   "exactScenarios": 0,
+   "avgSeconds": 1806.0,
+   "medianSeconds": 1806.0,
+   "maxSeconds": 1806.0,
+   "minSeconds": 1806.0,
+   "regionFilter": {
+    "scenarios": 10,
+    "precision": 0.375,
+    "recall": 0.237,
+    "f1": 0.29,
+    "tp": 9,
+    "fp": 15,
+    "fn": 29
+   }
+  },
+  "app": {
+   "tp": 114,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exactScenarios": 24,
+   "avgSeconds": 28.1,
+   "medianSeconds": 27.0,
+   "maxSeconds": 39.0,
+   "minSeconds": 22.0,
+   "regionFilter": {
+    "scenarios": 10,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 38,
+    "fp": 0,
+    "fn": 0
+   }
+  }
+ },
+ "scenarios": [
+  {
+   "id": "S01",
+   "kind": "region+topic",
+   "system": "baseline",
+   "returned": 2,
+   "tp": 2,
+   "fp": 0,
+   "fn": 1,
+   "exact": false
+  },
+  {
+   "id": "S01",
+   "kind": "region+topic",
+   "system": "app",
+   "returned": 3,
+   "tp": 3,
+   "fp": 0,
+   "fn": 0,
+   "exact": true
+  },
+  {
+   "id": "S02",
+   "kind": "region+topic",
+   "system": "baseline",
+   "returned": 2,
+   "tp": 1,
+   "fp": 1,
+   "fn": 1,
+   "exact": false
+  },
+  {
+   "id": "S02",
+   "kind": "region+topic",
+   "system": "app",
+   "returned": 2,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "exact": true
+  },
+  {
+   "id": "S03",
+   "kind": "region+topic",
+   "system": "baseline",
+   "returned": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "exact": false
+  },
+  {
+   "id": "S03",
+   "kind": "region+topic",
+   "system": "app",
+   "returned": 2,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "exact": true
+  },
+  {
+   "id": "S04",
+   "kind": "region+topic",
+   "system": "baseline",
+   "returned": 4,
+   "tp": 1,
+   "fp": 3,
+   "fn": 1,
+   "exact": false
+  },
+  {
+   "id": "S04",
+   "kind": "region+topic",
+   "system": "app",
+   "returned": 2,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "exact": true
+  },
+  {
+   "id": "S05",
+   "kind": "region+topic",
+   "system": "baseline",
+   "returned": 6,
+   "tp": 1,
+   "fp": 5,
+   "fn": 1,
+   "exact": false
+  },
+  {
+   "id": "S05",
+   "kind": "region+topic",
+   "system": "app",
+   "returned": 2,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "exact": true
+  },
+  {
+   "id": "S06",
+   "kind": "region+topic",
+   "system": "baseline",
+   "returned": 3,
+   "tp": 2,
+   "fp": 1,
+   "fn": 2,
+   "exact": false
+  },
+  {
+   "id": "S06",
+   "kind": "region+topic",
+   "system": "app",
+   "returned": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "exact": true
+  },
+  {
+   "id": "S07",
+   "kind": "region+topic",
+   "system": "baseline",
+   "returned": 1,
+   "tp": 1,
+   "fp": 0,
+   "fn": 2,
+   "exact": false
+  },
+  {
+   "id": "S07",
+   "kind": "region+topic",
+   "system": "app",
+   "returned": 3,
+   "tp": 3,
+   "fp": 0,
+   "fn": 0,
+   "exact": true
+  },
+  {
+   "id": "S08",
+   "kind": "region+topic",
+   "system": "baseline",
+   "returned": 1,
+   "tp": 0,
+   "fp": 1,
+   "fn": 10,
+   "exact": false
+  },
+  {
+   "id": "S08",
+   "kind": "region+topic",
+   "system": "app",
+   "returned": 10,
+   "tp": 10,
+   "fp": 0,
+   "fn": 0,
+   "exact": true
+  },
+  {
+   "id": "S09",
+   "kind": "region+topic",
+   "system": "baseline",
+   "returned": 3,
+   "tp": 1,
+   "fp": 2,
+   "fn": 5,
+   "exact": false
+  },
+  {
+   "id": "S09",
+   "kind": "region+topic",
+   "system": "app",
+   "returned": 6,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "exact": true
+  },
+  {
+   "id": "S10",
+   "kind": "region+topic",
+   "system": "baseline",
+   "returned": 2,
+   "tp": 0,
+   "fp": 2,
+   "fn": 4,
+   "exact": false
+  },
+  {
+   "id": "S10",
+   "kind": "region+topic",
+   "system": "app",
+   "returned": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "exact": true
+  },
+  {
+   "id": "S15",
+   "kind": "topic",
+   "system": "baseline",
+   "returned": 2,
+   "tp": 2,
+   "fp": 0,
+   "fn": 2,
+   "exact": false
+  },
+  {
+   "id": "S15",
+   "kind": "topic",
+   "system": "app",
+   "returned": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "exact": true
+  },
+  {
+   "id": "S16",
+   "kind": "topic",
+   "system": "baseline",
+   "returned": 1,
+   "tp": 1,
+   "fp": 0,
+   "fn": 5,
+   "exact": false
+  },
+  {
+   "id": "S16",
+   "kind": "topic",
+   "system": "app",
+   "returned": 6,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "exact": true
+  },
+  {
+   "id": "S17",
+   "kind": "topic",
+   "system": "baseline",
+   "returned": 1,
+   "tp": 1,
+   "fp": 0,
+   "fn": 11,
+   "exact": false
+  },
+  {
+   "id": "S17",
+   "kind": "topic",
+   "system": "app",
+   "returned": 12,
+   "tp": 12,
+   "fp": 0,
+   "fn": 0,
+   "exact": true
+  },
+  {
+   "id": "S19",
+   "kind": "topic",
+   "system": "baseline",
+   "returned": 2,
+   "tp": 2,
+   "fp": 0,
+   "fn": 6,
+   "exact": false
+  },
+  {
+   "id": "S19",
+   "kind": "topic",
+   "system": "app",
+   "returned": 8,
+   "tp": 8,
+   "fp": 0,
+   "fn": 0,
+   "exact": true
+  },
+  {
+   "id": "S20",
+   "kind": "topic",
+   "system": "baseline",
+   "returned": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 14,
+   "exact": false
+  },
+  {
+   "id": "S20",
+   "kind": "topic",
+   "system": "app",
+   "returned": 14,
+   "tp": 14,
+   "fp": 0,
+   "fn": 0,
+   "exact": true
+  },
+  {
+   "id": "S21",
+   "kind": "q",
+   "system": "baseline",
+   "returned": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 13,
+   "exact": false
+  },
+  {
+   "id": "S21",
+   "kind": "q",
+   "system": "app",
+   "returned": 13,
+   "tp": 13,
+   "fp": 0,
+   "fn": 0,
+   "exact": true
+  },
+  {
+   "id": "S22",
+   "kind": "q",
+   "system": "baseline",
+   "returned": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 1,
+   "exact": false
+  },
+  {
+   "id": "S22",
+   "kind": "q",
+   "system": "app",
+   "returned": 1,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "exact": true
+  },
+  {
+   "id": "S23",
+   "kind": "q",
+   "system": "baseline",
+   "returned": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "exact": false
+  },
+  {
+   "id": "S23",
+   "kind": "q",
+   "system": "app",
+   "returned": 2,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "exact": true
+  },
+  {
+   "id": "S24",
+   "kind": "q",
+   "system": "baseline",
+   "returned": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 1,
+   "exact": false
+  },
+  {
+   "id": "S24",
+   "kind": "q",
+   "system": "app",
+   "returned": 1,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "exact": true
+  },
+  {
+   "id": "S26",
+   "kind": "q",
+   "system": "baseline",
+   "returned": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "exact": false
+  },
+  {
+   "id": "S26",
+   "kind": "q",
+   "system": "app",
+   "returned": 2,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "exact": true
+  },
+  {
+   "id": "S27",
+   "kind": "q",
+   "system": "baseline",
+   "returned": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 1,
+   "exact": false
+  },
+  {
+   "id": "S27",
+   "kind": "q",
+   "system": "app",
+   "returned": 1,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "exact": true
+  },
+  {
+   "id": "S30",
+   "kind": "q",
+   "system": "baseline",
+   "returned": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 1,
+   "exact": false
+  },
+  {
+   "id": "S30",
+   "kind": "q",
+   "system": "app",
+   "returned": 1,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "exact": true
+  },
+  {
+   "id": "S31",
+   "kind": "q",
+   "system": "baseline",
+   "returned": 2,
+   "tp": 2,
+   "fp": 0,
+   "fn": 1,
+   "exact": false
+  },
+  {
+   "id": "S31",
+   "kind": "q",
+   "system": "app",
+   "returned": 3,
+   "tp": 3,
+   "fp": 0,
+   "fn": 0,
+   "exact": true
+  },
+  {
+   "id": "S33",
+   "kind": "q",
+   "system": "baseline",
+   "returned": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 8,
+   "exact": false
+  },
+  {
+   "id": "S33",
+   "kind": "q",
+   "system": "app",
+   "returned": 8,
+   "tp": 8,
+   "fp": 0,
+   "fn": 0,
+   "exact": true
+  }
+ ],
+ "timeModel": {
+  "baselinePerChannelSec": 42,
+  "typeSec": 15,
+  "clickSec": 3,
+  "readTopN": 3,
+  "readEachSec": 8,
+  "baselineSeconds": 1806,
+  "note": "화면 조작 횟수 × 항목당 가정 시간으로 환산한 내부 모델값(실측 체감 시간 아님)"
+ }
+}

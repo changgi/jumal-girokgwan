@@ -1,0 +1,63 @@
+{
+ "base": "file:///workspace/repos/jumal-girokgwan/index.html",
+ "checks": [
+  {
+   "name": "desktop console errors 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "desktop cards 43",
+   "ok": true,
+   "detail": 43
+  },
+  {
+   "name": "region chung = 8",
+   "ok": true,
+   "detail": 8
+  },
+  {
+   "name": "chung + 독립운동 = 3 (i815, indy, gonghun)",
+   "ok": true,
+   "detail": [
+    "독립기념관 한국독립운동정보시스템",
+    "국가기록원 독립운동판결문",
+    "국가보훈부 공훈전자사료관"
+   ]
+  },
+  {
+   "name": "q=유관순 → 1 (독립운동판결문)",
+   "ok": true,
+   "detail": [
+    "국가기록원 독립운동판결문"
+   ]
+  },
+  {
+   "name": "weekend badges: check 11 / online 32",
+   "ok": true,
+   "detail": [
+    11,
+    32
+   ]
+  },
+  {
+   "name": "390px 가로 넘침 0px",
+   "ok": true,
+   "detail": {
+    "scrollWidth": 390,
+    "innerWidth": 390
+   }
+  },
+  {
+   "name": "mobile console errors 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "터치 타깃 ≥44px (mobile)",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "ok": true
+}

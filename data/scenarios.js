@@ -1,0 +1,57 @@
+// 내부 시나리오 24건 — "이번 주말 고향(또는 근처) 기록관 어디부터" 질문을 골라 담았다.
+// 정답(expect)은 채널의 공개 메타데이터(지역·주제·대표 검색어·소재지)로 사람이 손으로 정했다.
+// 실제 사용자 조사 수가 아니라 내부 시험 코퍼스다.
+(function (g) {
+  var SCENARIOS = [
+    { id: 'S01', kind: 'region+topic', q: '', region: 'chung', topic: '독립운동', expect: ['gonghun', 'i815', 'indy'],
+      need: '대전·세종·충남에서 독립운동 자료를 보려면' },
+    { id: 'S02', kind: 'region+topic', q: '', region: 'chung', topic: '문화유산', expect: ['heritage', 'nrich'],
+      need: '대전·세종·충남의 문화유산 기록관' },
+    { id: 'S03', kind: 'region+topic', q: '', region: 'chung', topic: '근현대·행정', expect: ['archives', 'nedb'],
+      need: '대전·세종·충남의 근현대·행정 기록' },
+    { id: 'S04', kind: 'region+topic', q: '', region: 'seoul', topic: '고문서·왕실', expect: ['itkc', 'kyudb'],
+      need: '서울에서 고문서·왕실 자료 보기' },
+    { id: 'S05', kind: 'region+topic', q: '', region: 'seoul', topic: '신문·영상', expect: ['nlk', 'oldnews'],
+      need: '서울에서 옛 신문·영상 보기' },
+    { id: 'S06', kind: 'region+topic', q: '', region: 'seoul', topic: '근현대·행정', expect: ['foia', 'much', 'nlk', 'seoul'],
+      need: '서울의 근현대·행정 기록' },
+    { id: 'S07', kind: 'region+topic', q: '', region: 'gyeonggi', topic: '고문서·왕실', expect: ['aks', 'earchive', 'jsg'],
+      need: '경기·인천에서 고문서 보기' },
+    { id: 'S08', kind: 'region+topic', q: '', region: 'overseas', topic: '전쟁·6·25', expect: ['awm', 'dnz', 'frus', 'loc', 'nara', 'nlna', 'nzarch', 'smithsonian', 'tna', 'un'],
+      need: '해외 기관의 6·25 자료' },
+    { id: 'S09', kind: 'region+topic', q: '', region: 'overseas', topic: '신문·영상', expect: ['commons', 'delpher', 'gallica', 'ia', 'loc', 'ndl'],
+      need: '해외 기관의 옛 신문·영상' },
+    { id: 'S10', kind: 'region+topic', q: '', region: 'overseas', topic: '문화유산', expect: ['artmus', 'commons', 'europeana', 'smithsonian'],
+      need: '해외 기관의 문화유산' },
+    { id: 'S15', kind: 'topic', q: '', region: 'all', topic: '독립운동', expect: ['earchive', 'gonghun', 'i815', 'indy'],
+      need: '독립운동 자료' },
+    { id: 'S16', kind: 'topic', q: '', region: 'all', topic: '고문서·왕실', expect: ['aks', 'earchive', 'gallica', 'itkc', 'jsg', 'kyudb'],
+      need: '고문서·왕실 자료' },
+    { id: 'S17', kind: 'topic', q: '', region: 'all', topic: '전쟁·6·25', expect: ['archives', 'awm', 'dnz', 'frus', 'koreanwar', 'loc', 'nara', 'nlna', 'nzarch', 'smithsonian', 'tna', 'un'],
+      need: '6·25 전쟁 자료' },
+    { id: 'S19', kind: 'topic', q: '', region: 'all', topic: '문화유산', expect: ['artmus', 'commons', 'europeana', 'heritage', 'much', 'nrich', 'okchf', 'smithsonian'],
+      need: '문화유산 자료' },
+    { id: 'S20', kind: 'topic', q: '', region: 'all', topic: '근현대·행정', expect: ['archives', 'dpla', 'foia', 'jacar', 'much', 'naj', 'nara', 'ndl', 'nedb', 'nlk', 'nzarch', 'seoul', 'un', 'wellcome'],
+      need: '근현대·행정 기록' },
+    { id: 'S21', kind: 'q', q: '한국전쟁', region: 'all', topic: 'all', expect: ['archives', 'awm', 'dnz', 'frus', 'koreanwar', 'loc', 'nara', 'nlk', 'nlna', 'nzarch', 'smithsonian', 'tna', 'un'],
+      need: '한국전쟁' },
+    { id: 'S22', kind: 'q', q: '유관순', region: 'all', topic: 'all', expect: ['indy'],
+      need: '유관순' },
+    { id: 'S23', kind: 'q', q: '안중근', region: 'all', topic: 'all', expect: ['gonghun', 'i815'],
+      need: '안중근' },
+    { id: 'S24', kind: 'q', q: '대한뉴스', region: 'all', topic: 'all', expect: ['ktv'],
+      need: '대한뉴스' },
+    { id: 'S26', kind: 'q', q: '한강', region: 'all', topic: 'all', expect: ['nedb', 'seoul'],
+      need: '한강' },
+    { id: 'S27', kind: 'q', q: '문중', region: 'all', topic: 'all', expect: ['aks'],
+      need: '문중 고문서' },
+    { id: 'S30', kind: 'q', q: '의궤', region: 'all', topic: 'all', expect: ['jsg'],
+      need: '의궤' },
+    { id: 'S31', kind: 'q', q: '일본', region: 'all', topic: 'all', expect: ['jacar', 'naj', 'ndl'],
+      need: '일본 기관' },
+    { id: 'S33', kind: 'q', q: '대전', region: 'all', topic: 'all', expect: ['archives', 'gonghun', 'heritage', 'i815', 'indy', 'ktv', 'nedb', 'nrich'],
+      need: '대전 근처' }
+  ];
+  g.JUMAL_SCENARIOS = SCENARIOS;
+  if (typeof module !== 'undefined' && module.exports) module.exports = SCENARIOS;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
