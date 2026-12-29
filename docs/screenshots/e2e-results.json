@@ -1,5 +1,5 @@
 {
- "base": "file:///workspace/repos/jumal-girokgwan/index.html",
+ "base": "https://changgi.github.io/jumal-girokgwan/",
  "checks": [
   {
    "name": "desktop console errors 0",
