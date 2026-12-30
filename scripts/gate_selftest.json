@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "_note": "게이트 결함 주입 자기시험 스펙 — jumal-girokgwan. 게이트는 engine/jumal.js 를 QuickJS 로 실행하는 단위 시험(tests/test_engine.py — 43채널·24 시나리오 정확 일치·주말 배지).",
+  "root": "..",
+  "timeout": 120,
+  "cases": [
+    {
+      "id": "clean-tests",
+      "why": "망가뜨리지 않은 상태에서 엔진 단위 시험 11개가 초록인가",
+      "mutations": [],
+      "gate": "{py} -m unittest discover -s tests -p \"test_*.py\"",
+      "expect": {
+        "exit": "zero"
+      }
+    },
+    {
+      "id": "token-mismatch-not-excluded",
+      "why": "검색어 토큰이 하나라도 안 맞으면 제외하는 규칙을 빼면(24 시나리오 정확 일치 붕괴) 단위 시험이 멈추는가",
+      "mutations": [
+        {
+          "file": "engine/jumal.js",
+          "find": "      if (best === 0) return 0; // 토큰 하나라도 안 맞으면 제외",
+          "replace": "      if (best === 0) return 1; // 토큰 하나라도 안 맞으면 제외"
+        }
+      ],
+      "gate": "{py} -m unittest discover -s tests -p \"test_*.py\"",
+      "expect": {
+        "exit": "nonzero"
+      }
+    },
+    {
+      "id": "visit-badge-removed",
+      "why": "방문 열람실 기관의 '확인 필요' 배지를 빼면 단위 시험이 멈추는가",
+      "mutations": [
+        {
+          "file": "engine/jumal.js",
+          "find": "    if (ch.visit) return { code: 'check'",
+          "replace": "    if (false) return { code: 'check'"
+        }
+      ],
+      "gate": "{py} -m unittest discover -s tests -p \"test_*.py\"",
+      "expect": {
+        "exit": "nonzero"
+      }
+    },
+    {
+      "id": "region-filter-removed",
+      "why": "지역 필터를 빼면(온라인 2곳·전체 43곳 구분 붕괴) 단위 시험이 멈추는가",
+      "mutations": [
+        {
+          "file": "engine/jumal.js",
+          "find": "      if (region && ch.region !== region) continue;",
+          "replace": "      if (false) continue;"
+        }
+      ],
+      "gate": "{py} -m unittest discover -s tests -p \"test_*.py\"",
+      "expect": {
+        "exit": "nonzero"
+      }
+    }
+  ]
+}
